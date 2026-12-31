@@ -21,6 +21,11 @@ export default async function Image({ params }: { params: { slug: string } }) {
     const res = await fetch(`${API_BASE}/api/journalists/${params.slug}`);
     if (res.ok) profile = await res.json();
   } catch {}
+  if (!profile) {
+    const { directoryProfile } = await import("@/lib/directory");
+    const { editorialProfile } = await import("@/lib/editorial");
+    profile = directoryProfile(params.slug) ?? editorialProfile(params.slug);
+  }
 
   const name = profile?.full_name ?? "Journalist";
   const outlet = profile?.primary_outlet ?? "";

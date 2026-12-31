@@ -15,7 +15,7 @@
     {"slug": "texas-tribune", "name": "The Texas Tribune", "domain": "texastribune.org", "api_source": "rss", "access": "full_public", "text_policy": "Nonprofit public-service newsroom. Preferred next full-text outlet.", "author_url_template": "https://www.texastribune.org/about/staff/{author_slug}/", "queued": true},
     {"slug": "the-markup", "name": "The Markup", "domain": "themarkup.org", "api_source": "rss", "access": "full_public", "text_policy": "Nonprofit. Creative Commons on much of the reporting.", "author_url_template": "https://themarkup.org/series/{author_slug}", "queued": true},
     {"slug": "npr", "name": "NPR", "domain": "npr.org", "api_source": "npr", "access": "full_public", "text_policy": "Most text stories are publicly readable. API/RSS first, no login.", "queued": true},
-    {"slug": "new-york-times", "name": "The New York Times", "domain": "nytimes.com", "api_source": "queued", "access": "queued", "text_policy": "Paywalled. Journalist scoring is not live. Ownership is published from public filings.", "queued": true}
+    {"slug": "new-york-times", "name": "The New York Times", "domain": "nytimes.com", "api_source": "queued", "access": "queued", "text_policy": "Paywalled. Journalist scoring is not live. Ownership is published from public filings. Editorial leadership is listed from Times Company pages, with FEC gifts matched on name plus Times employer.", "queued": true}
   ],
   "journalists": [
     {"slug": "melody-schreiber", "full_name": "Melody Schreiber", "aliases": ["Melody Schreiber"], "primary_outlet": "the-guardian", "beat": "US / public health", "directory_status": "scored", "guardian_tag": "profile/melody-schreiber", "author_url": "https://www.theguardian.com/profile/melody-schreiber", "x_handle": null},

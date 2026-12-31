@@ -1,0 +1,370 @@
+{
+  "version": "0.1.0",
+  "as_of": "2026-12-31",
+  "note": "Editorial leadership is data, keyed by directory outlet slug. Other outlets can be added here without a code change. Roles are taken from the cited public pages. A person is not invented. If a current board seat could not be confirmed from a Times or Times Company page, the person is listed under unconfirmed, not as a current member.",
+  "fec_rule": "A contribution is attached only when the FEC contributor name matches the person and the listed employer is The New York Times or a close Times variant. Name-only hits are rejected. Contributions are legal, disclosed federal gifts. They are not a score.",
+  "outlets": {
+    "new-york-times": {
+      "outlet_slug": "new-york-times",
+      "masthead_url": "https://www.nytimes.com/interactive/2025/admin/the-new-york-times-masthead.html",
+      "editorial_board_url": "https://www.nytimes.com/interactive/2018/opinion/editorialboard.html",
+      "company_people_url": "https://www.nytco.com/people/",
+      "collection_note": "nytimes.com blocked automated fetches from the collection environment on 2026-12-31. Current roles below are taken from New York Times Company pages that loaded, plus Times bylines whose current text was visible in search indexes. The live masthead and 2018 editorial-board interactive were not re-read in full.",
+      "people": [
+        {
+          "slug": "ag-sulzberger",
+          "full_name": "A.G. Sulzberger",
+          "aliases": ["Arthur Gregg Sulzberger", "AG Sulzberger", "Arthur Sulzberger"],
+          "role": "Publisher and chairman",
+          "role_kind": "publisher",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/a-g-sulzberger/",
+          "ownership_slug": "ag-sulzberger",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/a-g-sulzberger/", "label": "NYTCo profile: Publisher and Chairman", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "joseph-kahn",
+          "full_name": "Joseph Kahn",
+          "aliases": ["Joe Kahn"],
+          "role": "Executive editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/joseph-kahn/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/joseph-kahn/", "label": "NYTCo profile: Executive Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "marc-lacey",
+          "full_name": "Marc Lacey",
+          "aliases": ["Marc Lacey"],
+          "role": "Managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/marc-lacey/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/marc-lacey/", "label": "NYTCo profile: Managing Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "carolyn-ryan",
+          "full_name": "Carolyn Ryan",
+          "aliases": ["Carolyn Ryan"],
+          "role": "Managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/carolyn-ryan/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/carolyn-ryan/", "label": "NYTCo profile: Managing Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "monica-drake",
+          "full_name": "Monica Drake",
+          "aliases": ["Monica Drake"],
+          "role": "Deputy managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/monica-drake/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/monica-drake/", "label": "NYTCo profile: Deputy Managing Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "sam-dolnick",
+          "full_name": "Sam Dolnick",
+          "aliases": ["Samuel Dolnick"],
+          "role": "Deputy managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/the-times-marks-175-years-with-film-series-at-metrograph/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/the-times-marks-175-years-with-film-series-at-metrograph/", "label": "NYTCo, 22 Sep 2026: Sam Dolnick, deputy managing editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "steve-duenes",
+          "full_name": "Steve Duenes",
+          "aliases": ["Steven Duenes"],
+          "role": "Deputy managing editor, visuals",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/introducing-the-watch-tab/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/introducing-the-watch-tab/", "label": "NYTCo, 22 Oct 2025: Steve Duenes, deputy managing editor overseeing visuals", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "matthew-ericson",
+          "full_name": "Matthew Ericson",
+          "aliases": ["Matt Ericson"],
+          "role": "Assistant managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/matthew-ericson/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/matthew-ericson/", "label": "NYTCo profile: Assistant Managing Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "karron-skog",
+          "full_name": "Karron Skog",
+          "aliases": ["Karron Skog"],
+          "role": "Assistant managing editor",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/karron-skog/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/karron-skog/", "label": "NYTCo profile: Assistant Managing Editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "patrick-healy",
+          "full_name": "Patrick Healy",
+          "aliases": ["Patrick Healy"],
+          "role": "Assistant managing editor, Standards and Trust",
+          "role_kind": "senior_editor",
+          "group": "masthead",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/patrick-healy-joins-the-newsroom-masthead/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/patrick-healy-joins-the-newsroom-masthead/", "label": "NYTCo, 8 May 2025: joins the newsroom masthead as assistant managing editor", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/press/the-trust-team-welcomes-two-editors/", "label": "NYTCo, 26 Aug 2026: still identified as assistant managing editor", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "kathleen-kingsbury",
+          "full_name": "Kathleen Kingsbury",
+          "aliases": ["Kathleen Kingsbury"],
+          "role": "Opinion editor",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/kathleen-kingsbury/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/kathleen-kingsbury/", "label": "NYTCo profile: Opinion Editor; oversees the editorial board", "accessed": "2026-12-31"},
+            {"url": "https://www.nytimes.com/by/kathleen-kingsbury", "label": "NYT byline: leads the Opinion report", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "david-leonhardt",
+          "full_name": "David Leonhardt",
+          "aliases": ["David Leonhardt"],
+          "role": "Editorial director, Opinion; oversees editorials",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytimes.com/by/david-leonhardt",
+          "sources": [
+            {"url": "https://www.nytco.com/press/david-leonhardt-returns-to-opinion/", "label": "NYTCo, 28 Feb 2025: editorial director overseeing editing and writing of editorials", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/press/a-new-opinion-writer-for-2026-2027/", "label": "NYTCo, 5 Oct 2026: co-signs as an editor of Times Opinion", "accessed": "2026-12-31"},
+            {"url": "https://www.nytimes.com/by/david-leonhardt", "label": "NYT byline: editorial director for New York Times Opinion, overseeing editorials", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "matthew-rose",
+          "full_name": "Matthew Rose",
+          "aliases": ["Matthew Rose"],
+          "role": "Opinion editorial director",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/updates-on-times-opinions-guest-essay-team/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/updates-on-times-opinions-guest-essay-team/", "label": "NYTCo, 2 Nov 2026: Opinion editorial director, Matthew Rose", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "meeta-agrawal",
+          "full_name": "Meeta Agrawal",
+          "aliases": ["Meeta Agrawal"],
+          "role": "Editorial director, Opinion special projects",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/a-new-deputy-editor-in-times-opinion/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/a-new-deputy-editor-in-times-opinion/", "label": "NYTCo, 23 Jul 2026: Meeta Agrawal, an editorial director in Opinion", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "brian-zittel",
+          "full_name": "Brian Zittel",
+          "aliases": ["Brian Zittel"],
+          "role": "Managing editor, Opinion",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed_as_of_2025",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/lauren-leibowitz-promoted-in-times-opinion/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/leadership-promotions-and-the-return-of-a-seasoned-journalist-in-opinion/", "label": "NYTCo, 14 Dec 2023: managing editor across Opinion", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/press/lauren-leibowitz-promoted-in-times-opinion/", "label": "NYTCo, 4 Sep 2025: note from Brian Zittel on an Opinion promotion", "accessed": "2026-12-31"}
+          ],
+          "notes": "No 2026 Times Company note located that restates the managing-editor title. Listed with that caveat."
+        },
+        {
+          "slug": "lauren-kelley",
+          "full_name": "Lauren Kelley",
+          "aliases": ["Lauren Kelley"],
+          "role": "Deputy editorial director, Opinion guest essays",
+          "role_kind": "opinion_editor",
+          "group": "opinion",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/updates-on-times-opinions-guest-essay-team/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/updates-on-times-opinions-guest-essay-team/", "label": "NYTCo, 2 Nov 2026: deputy editorial director; previously a deputy on the editorial board", "accessed": "2026-12-31"}
+          ],
+          "notes": "Current Times Company note places her on the guest-essay team, not as a current editorial-board writer."
+        },
+        {
+          "slug": "mara-gay",
+          "full_name": "Mara Gay",
+          "aliases": ["Mara Gay"],
+          "role": "Editorial writer",
+          "role_kind": "editorial_board",
+          "group": "editorial_board",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/person/mara-gay/",
+          "sources": [
+            {"url": "https://www.nytco.com/people/", "label": "The New York Times Company — Our People: Editorial writer", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/person/mara-gay/", "label": "NYTCo profile: Editorial writer; covers New York for the editorial board", "accessed": "2026-12-31"}
+          ]
+        },
+        {
+          "slug": "binyamin-appelbaum",
+          "full_name": "Binyamin Appelbaum",
+          "aliases": ["Binya Appelbaum"],
+          "role": "Editorial board member",
+          "role_kind": "editorial_board",
+          "group": "editorial_board",
+          "verification": "nyt_byline_indexed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytimes.com/by/binyamin-appelbaum",
+          "sources": [
+            {"url": "https://www.nytimes.com/by/binyamin-appelbaum", "label": "NYT byline: As a member of the editorial board", "accessed": "2026-12-31"},
+            {"url": "https://www.nytco.com/press/binyamin-appelbaum-joins-the-editorial-board/", "label": "NYTCo, 13 Feb 2019: joins the editorial board", "accessed": "2026-12-31"}
+          ],
+          "notes": "Live nytimes.com page was blocked from the collection environment. The byline text was confirmed from the indexed Times page, which also lists 2026 Appelbaum bylines."
+        },
+        {
+          "slug": "rotimi-adeoye",
+          "full_name": "Rotimi Adeoye",
+          "aliases": ["Rotimi Adeoye"],
+          "role": "Opinion writer, 2026–2027; writes editorials",
+          "role_kind": "editorial_board",
+          "group": "editorial_board",
+          "verification": "confirmed",
+          "scoring_status": "collecting",
+          "author_url": "https://www.nytco.com/press/a-new-opinion-writer-for-2026-2027/",
+          "sources": [
+            {"url": "https://www.nytco.com/press/a-new-opinion-writer-for-2026-2027/", "label": "NYTCo, 5 Oct 2026: will write editorials and publish essays under his own byline for the next year", "accessed": "2026-12-31"}
+          ],
+          "notes": "Term appointment announced for the following year. Included because the Times Company says he will write editorials and take part in deliberations."
+        }
+      ],
+      "unconfirmed": [
+        {
+          "full_name": "Michelle Cottle",
+          "reason": "Joined the editorial board in 2018. 2026 Times bylines describe her as writing about national politics for Opinion. Current board membership was not confirmed from a loaded Times page.",
+          "sources": [
+            {"url": "https://www.nytco.com/press/michelle-cottle-joins-new-york-times-editorial-board/", "label": "NYTCo, 22 May 2018: joins the editorial board"},
+            {"url": "https://www.nytimes.com/by/michelle-cottle", "label": "NYT byline"}
+          ]
+        },
+        {
+          "full_name": "Serge Schmemann",
+          "reason": "Long associated with the editorial board. Current membership was not confirmed from a loaded Times or Times Company page on 2026-12-31.",
+          "sources": [
+            {"url": "https://www.nytimes.com/by/serge-schmemann", "label": "NYT byline"}
+          ]
+        },
+        {
+          "full_name": "Jeneen Interlandi",
+          "reason": "Joined the editorial board in 2018. A 2025 Times Company note placed her on an Opinion health-and-science guest-essay team. Current board membership was not confirmed.",
+          "sources": [
+            {"url": "https://www.nytco.com/press/jeneen-interlandi-to-join-new-york-times-editorial-board-and-magazine/", "label": "NYTCo, 11 Apr 2018"},
+            {"url": "https://www.nytco.com/press/new-colleagues-and-promotions-in-opinion/", "label": "NYTCo, 9 Jan 2025"}
+          ]
+        },
+        {
+          "full_name": "Nick Fox",
+          "reason": "Previously listed as an editorial-board editor. Current membership was not confirmed from a loaded Times page.",
+          "sources": [
+            {"url": "https://www.nytimes.com/interactive/2018/opinion/editorialboard.html", "label": "NYT editorial board interactive (not re-read live)"}
+          ]
+        }
+      ],
+      "not_current": [
+        {
+          "full_name": "Jyoti Thottam",
+          "reason": "Times Company, 24 Mar 2025: left Opinion for the International desk.",
+          "sources": [{"url": "https://www.nytco.com/press/jyoti-thottam-joins-international/", "label": "NYTCo, 24 Mar 2025"}]
+        },
+        {
+          "full_name": "Farah Stockman",
+          "reason": "Times byline: business reporter covering manufacturing from June 2025; previously on the editorial board.",
+          "sources": [{"url": "https://www.nytimes.com/by/farah-stockman", "label": "NYT byline"}]
+        },
+        {
+          "full_name": "Jesse Wegman",
+          "reason": "Brennan Center, 19 Feb 2026: former New York Times editorial board member.",
+          "sources": [{"url": "https://www.brennancenter.org/our-work/analysis-opinion/former-new-york-times-editorial-board-member-jesse-wegman-joins-brennan", "label": "Brennan Center, 19 Feb 2026"}]
+        },
+        {
+          "full_name": "David Firestone",
+          "reason": "Times byline: former member of the editorial board.",
+          "sources": [{"url": "https://www.nytimes.com/by/david-firestone", "label": "NYT byline"}]
+        },
+        {
+          "full_name": "Brent Staples",
+          "reason": "Times book review, 9 Feb 2026: former member of the New York Times editorial board.",
+          "sources": [{"url": "https://www.nytimes.com/2026/02/09/books/review/the-war-within-a-war-wil-haygood.html", "label": "NYT, 9 Feb 2026"}]
+        },
+        {
+          "full_name": "Sam Sifton",
+          "reason": "Times Company, 10 Sep 2025: stepping away from the masthead to host The Morning. The Our People page still lists Assistant Managing Editor; the later note controls.",
+          "sources": [
+            {"url": "https://www.nytco.com/press/sam-sifton-is-our-new-host-of-the-morning/", "label": "NYTCo, 10 Sep 2025"},
+            {"url": "https://www.nytco.com/people/", "label": "NYTCo Our People, still listing the older title"}
+          ]
+        }
+      ]
+    }
+  }
+}

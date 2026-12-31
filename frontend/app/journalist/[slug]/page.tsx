@@ -9,6 +9,13 @@ import {
   listDirectoryJournalists,
   outletName,
 } from "@/lib/directory";
+import {
+  editorialOutletSlugForPerson,
+  editorialProfile,
+  fecRecordsForPerson,
+  getEditorialPerson,
+  listEditorialPeople,
+} from "@/lib/editorial";
 import { fetchRecentWork, formatWorkDate } from "@/lib/work";
 import { OwnershipChip } from "@/app/ownership/chip";
 import ShareButton from "./ShareButton";
@@ -90,14 +97,16 @@ function WorkLedger({ citations }: { citations: Citation[] }) {
 }
 
 export function generateStaticParams() {
-  return listDirectoryJournalists().map((j) => ({ slug: j.slug }));
+  const journalistSlugs = listDirectoryJournalists().map((j) => ({ slug: j.slug }));
+  const editorSlugs = listEditorialPeople().map((p) => ({ slug: p.slug }));
+  return [...journalistSlugs, ...editorSlugs];
 }
 
 async function loadProfile(slug: string): Promise<JournalistProfile | null> {
   try {
     return await api.journalists.get(slug);
   } catch {
-    return directoryProfile(slug);
+    return directoryProfile(slug) ?? editorialProfile(slug);
   }
 }
 
@@ -126,10 +135,11 @@ export default async function JournalistPage({
   if (!profile) notFound();
 
   const seeded = getDirectoryJournalist(params.slug);
+  const editor = getEditorialPerson(params.slug);
   const work = seeded ? await fetchRecentWork(seeded) : [];
   const { pillar_scores: scores } = profile;
   const narrative = scores?.score_narrative;
-  const outletSlug = seeded?.primary_outlet;
+  const outletSlug = seeded?.primary_outlet || editorialOutletSlugForPerson(params.slug);
   const outletLabel = profile.primary_outlet || (outletSlug ? outletName(outletSlug) : null);
   const correctionsIngested = (profile.corrections?.length ?? 0) > 0;
   const pillar4 = scores ? (correctionsIngested ? scores.pillar_4_score : null) : null;
@@ -162,8 +172,13 @@ export default async function JournalistPage({
         >
           {profile.full_name}
         </h1>
-        {(profile.beat || seeded?.beat) && (
-          <p className="text-gray-500 mb-3">{profile.beat || seeded?.beat}</p>
+        {(profile.beat || seeded?.beat || editor?.role) && (
+          <p className="text-gray-500 mb-3">{profile.beat || seeded?.beat || editor?.role}</p>
+        )}
+        {editor && (
+          <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
+            Editorial leadership · listed separately from reporters · collecting
+          </p>
         )}
         {outletSlug && (
           <div className="mb-4">
@@ -172,14 +187,14 @@ export default async function JournalistPage({
         )}
         <div className="flex flex-wrap items-center gap-4 mb-4">
           <ShareButton slug={params.slug} />
-          {seeded?.author_url && (
+          {(seeded?.author_url || editor?.author_url) && (
             <a
-              href={seeded.author_url}
+              href={seeded?.author_url || editor?.author_url || "#"}
               className="text-sm text-blue-600 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Author page ↗
+              {editor ? "Source page ↗" : "Author page ↗"}
             </a>
           )}
         </div>
@@ -192,6 +207,8 @@ export default async function JournalistPage({
             </p>
           ) : work.length > 0 ? (
             <p>Recent bylines from the publisher. Full-text scoring still collecting.</p>
+          ) : editor ? (
+            <p>Editorial profile. Full-text corpus still collecting. No score until the usual thresholds are met.</p>
           ) : (
             <p>Listed in the directory. Full-text corpus still collecting.</p>
           )}
@@ -278,8 +295,9 @@ export default async function JournalistPage({
           <div className="border border-gray-200 rounded-lg p-6 text-center text-gray-400">
             <p className="font-medium mb-1">Data collection in progress</p>
             <p className="text-sm">
-              This journalist is in the public directory. No score is published
-              until minimum data thresholds are met.
+              {editor
+                ? "This editor is listed from public masthead and Opinion pages. No score is published until minimum data thresholds are met."
+                : "This journalist is in the public directory. No score is published until minimum data thresholds are met."}
             </p>
           </div>
         )}
@@ -308,31 +326,55 @@ export default async function JournalistPage({
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {profile.fec_records.map((r) => (
-                <tr key={r.id}>
-                  <td className="py-2">{r.recipient_name}</td>
-                  <td className="py-2 text-gray-500">{r.recipient_type}</td>
-                  <td className="py-2">${r.amount.toLocaleString()}</td>
-                  <td className="py-2 text-gray-500">{r.contribution_date}</td>
-                  <td className="py-2">
-                    <a
-                      href={`https://www.fec.gov/data/receipts/?contributor_name=${encodeURIComponent(r.contributor_name)}`}
-                      className="text-blue-600 underline"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      FEC ↗
-                    </a>
-                  </td>
-                </tr>
-              ))}
+              {profile.fec_records.map((r) => {
+                const seededFec = editor
+                  ? fecRecordsForPerson(params.slug).find((row) => row.fec_record_id === r.fec_record_id)
+                  : undefined;
+                const href =
+                  seededFec?.source_url ||
+                  `https://www.fec.gov/data/receipts/?contributor_name=${encodeURIComponent(r.contributor_name)}`;
+                return (
+                  <tr key={r.id}>
+                    <td className="py-2">{r.recipient_name}</td>
+                    <td className="py-2 text-gray-500">{r.recipient_type}</td>
+                    <td className="py-2">${r.amount.toLocaleString()}</td>
+                    <td className="py-2 text-gray-500">{r.contribution_date}</td>
+                    <td className="py-2">
+                      <a
+                        href={href}
+                        className="text-blue-600 underline"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        FEC ↗
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         ) : (
           <p className="text-sm text-gray-400">
-            No FEC records are stored for this journalist. This page does not
-            show a dated FEC lookup.
+            {editor
+              ? "No FEC contribution was matched on name plus a New York Times employer. Name-only hits were rejected. Contributions are legal and disclosed."
+              : "No FEC records are stored for this journalist. This page does not show a dated FEC lookup."}
           </p>
+        )}
+        {editor && editor.sources.length > 0 && (
+          <div className="mt-8">
+            <h3 className="text-sm font-medium mb-2">Role sources</h3>
+            <ul className="text-sm space-y-1">
+              {editor.sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {editor.notes && <p className="text-xs text-gray-500 mt-2">{editor.notes}</p>}
+          </div>
         )}
       </section>
 
