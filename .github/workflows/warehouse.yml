@@ -112,7 +112,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet propublica
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet propublica --skip-complete
 
       - name: Score all Texas Tribune journalists
         if: ${{ github.event.inputs.job == 'score-tribune-all' }}
@@ -121,7 +121,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet texastribune
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet texastribune --skip-complete
 
       - name: Score all NPR journalists
         if: ${{ github.event.inputs.job == 'score-npr-all' }}
@@ -130,7 +130,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet npr
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet npr --skip-complete
 
       - name: Score open-text outlets
         if: ${{ github.event.inputs.job == 'score-open-text' || github.event.inputs.job == 'refresh-open-text' }}
@@ -139,7 +139,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --skip-complete
 
       - name: Score the stored full cohort
         if: ${{ github.event.inputs.job == 'refresh-cohort' }}
@@ -148,7 +148,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --all-stored
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --all-stored --skip-complete
 
       - name: Warehouse status after run
         if: ${{ github.event.inputs.job != 'status' }}

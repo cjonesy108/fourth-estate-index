@@ -14,6 +14,7 @@ import argparse
 import asyncio
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -193,8 +194,10 @@ async def run_journalist(conn, journalist: dict, publication_ids: dict[str, str]
         fec = FECIngester()
         fec_result = await fec.ingest(full_name=name, employer_terms=employer_terms)
         await fec.close()
-        fec_looked_up = True
-        if fec_result.records_auto_ingested:
+        fec_looked_up = bool(fec_result.search_ok)
+        if not fec_looked_up:
+            print("  FEC lookup failed — financial conflicts stay unscored")
+        elif fec_result.records_auto_ingested:
             n = await save_fec_records(conn, journalist_id, fec_result.records_auto_ingested)
             print(f"  FEC saved {n} of {len(fec_result.records_auto_ingested)} auto records")
         else:
@@ -290,6 +293,11 @@ async def main():
     parser.add_argument("slug", nargs="?", default=None)
     parser.add_argument("--outlet", choices=sorted(DIRECTORY_OUTLETS), default=None)
     parser.add_argument("--all-stored", action="store_true")
+    parser.add_argument(
+        "--skip-complete",
+        action="store_true",
+        help="Skip journalists who already have a composite from today",
+    )
     args = parser.parse_args()
 
     people = load_directory_people()
@@ -316,15 +324,46 @@ async def main():
         publication_ids = {}
         for spec in PUBLICATIONS.values():
             publication_ids[spec["name"]] = await save_publication(conn, **spec)
+        failures = 0
         for journalist in people:
+            if args.skip_complete:
+                row = await conn.fetchrow(
+                    """
+                    SELECT j.data_status, ps.composite_score, ps.scored_at
+                    FROM journalists j
+                    LEFT JOIN LATERAL (
+                        SELECT composite_score, scored_at
+                        FROM pillar_scores
+                        WHERE journalist_id = j.id
+                        ORDER BY scored_at DESC
+                        LIMIT 1
+                    ) ps ON true
+                    WHERE j.slug = $1
+                    """,
+                    journalist["slug"],
+                )
+                if (
+                    row
+                    and row["composite_score"] is not None
+                    and row["scored_at"]
+                    and row["scored_at"].date() == datetime.now().date()
+                ):
+                    print(f"  Skipping {journalist['slug']} — composite already published today")
+                    continue
             try:
                 await run_journalist(conn, journalist, publication_ids)
             except Exception as e:
+                failures += 1
                 print(f"  Failed: {e}")
                 import traceback
 
                 traceback.print_exc()
+                if "spending limit" in str(e) or "used all available credits" in str(e):
+                    print("  Stopping — xAI credits are exhausted")
+                    break
         print("\nPipeline complete.\n")
+        if failures:
+            raise SystemExit(1)
     finally:
         await conn.close()
 
