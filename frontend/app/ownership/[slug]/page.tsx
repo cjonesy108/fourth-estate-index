@@ -70,7 +70,12 @@ export default function OwnershipEntityPage({ params }: { params: { slug: string
         <p className="text-xs uppercase tracking-wide text-gray-400 mb-2">
           {entity.type.replace("_", " ")}{entity.ticker ? ` · ${entity.ticker}` : ""}
         </p>
-        <h1 className="text-3xl font-bold tracking-tight mb-3">{entity.name}</h1>
+        <h1
+          className="mb-3"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "2.2rem", color: "var(--navy-800)" }}
+        >
+          {entity.name}
+        </h1>
         <p className="text-gray-600 leading-relaxed">{entity.control_summary}</p>
         {entity.notes && <p className="text-sm text-gray-500 mt-3">{entity.notes}</p>}
         {seats.length > 0 && (

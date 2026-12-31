@@ -10,15 +10,19 @@ export function OwnershipChip({
   if (!chip) return null;
 
   return (
-    <p className="text-sm text-gray-600 leading-relaxed">
-      <span className="text-xs uppercase tracking-wide text-gray-400 mr-2">Ownership</span>
+    <p className="text-sm leading-relaxed" style={{ color: "var(--text-body)" }}>
+      <span className="text-xs uppercase tracking-wide mr-2" style={{ color: "var(--text-muted)" }}>
+        Ownership
+      </span>
       <Link href={chip.href} className="hover:underline">
         {chip.line}
       </Link>
       {chip.pending && (
         <>
-          <span className="text-gray-300 mx-2">·</span>
-          <Link href={chip.href} className="text-xs text-gray-500 hover:underline">
+          <span className="mx-2" style={{ color: "var(--text-faint)" }}>
+            ·
+          </span>
+          <Link href={chip.href} className="text-xs hover:underline" style={{ color: "var(--text-muted)" }}>
             {chip.pending.headline}
           </Link>
         </>
