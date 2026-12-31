@@ -1,5 +1,5 @@
 """
-FEC contribution record ingestion — api.fec.gov (free, no key required).
+FEC contribution record ingestion — api.open.fec.gov (free, no key required).
 
 Two callers:
   ingest(full_name)         journalist path. Employer/occupation terms
@@ -12,7 +12,7 @@ Two callers:
 False positives are a credibility-destroying error. Common names must
 not ingest without an employer hit when the subject requires one.
 
-FEC API docs: https://api.fec.gov/api/v1/
+FEC API docs: https://api.open.fec.gov/developers/
 """
 
 import asyncio
@@ -27,7 +27,7 @@ from backend.ownership.fec_subjects import OwnerFecSubject, get_subject
 
 logger = logging.getLogger(__name__)
 
-FEC_BASE = "https://api.fec.gov/v1"
+FEC_BASE = "https://api.open.fec.gov/v1"
 
 # Confidence thresholds
 AUTO_INGEST_THRESHOLD = 90   # auto-ingest above this
@@ -71,6 +71,7 @@ class FECIngestionResult:
     records_rejected: int
     search_names_used: list[str]
     entity_slug: Optional[str] = None
+    search_ok: bool = True
 
 
 class FECIngester:
@@ -84,12 +85,13 @@ class FECIngester:
         self,
         full_name: str,
         known_variations: Optional[list[str]] = None,
+        employer_terms: Optional[list[str]] = None,
     ) -> FECIngestionResult:
         """Search FEC records for a journalist."""
         return await self._run_search(
             canonical_name=full_name,
             search_names=[full_name] + (known_variations or []),
-            employer_terms=GUARDIAN_EMPLOYER_TERMS,
+            employer_terms=employer_terms or GUARDIAN_EMPLOYER_TERMS,
             occupation_terms=JOURNALIST_OCCUPATION_TERMS,
             require_employer=False,
             entity_slug=None,
@@ -125,10 +127,11 @@ class FECIngester:
         entity_slug: Optional[str],
     ) -> FECIngestionResult:
         all_records: list[FECRecord] = []
+        search_ok = True
 
         for name in search_names:
             logger.info(f"Searching FEC for: {name}")
-            records = await self._search_by_name(
+            records, ok = await self._search_by_name(
                 name,
                 canonical_name,
                 employer_terms=employer_terms,
@@ -136,6 +139,8 @@ class FECIngester:
                 require_employer=require_employer,
                 entity_slug=entity_slug,
             )
+            if not ok:
+                search_ok = False
             all_records.extend(records)
             await asyncio.sleep(0.5)
 
@@ -160,6 +165,7 @@ class FECIngester:
             records_rejected=rejected,
             search_names_used=search_names,
             entity_slug=entity_slug,
+            search_ok=search_ok,
         )
 
     async def _search_by_name(
@@ -171,7 +177,7 @@ class FECIngester:
         occupation_terms: list[str],
         require_employer: bool,
         entity_slug: Optional[str],
-    ) -> list[FECRecord]:
+    ) -> tuple[list[FECRecord], bool]:
         """Search FEC schedule A (individual contributions) by contributor name."""
         try:
             resp = await self.client.get(
@@ -187,7 +193,7 @@ class FECIngester:
             data = resp.json()
         except Exception as e:
             logger.error(f"FEC API error for '{search_name}': {e}")
-            return []
+            return [], False
 
         records = []
         for item in data.get("results", []):
@@ -202,7 +208,7 @@ class FECIngester:
             if record:
                 records.append(record)
 
-        return records
+        return records, True
 
     def _evaluate(
         self,

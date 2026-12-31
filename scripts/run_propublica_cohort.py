@@ -161,7 +161,7 @@ async def run_journalist(conn, publication_id: str, journalist: dict):
         "SELECT correction_type, days_to_correction FROM corrections WHERE journalist_id = $1",
         journalist_id,
     )
-    ingested = len(stored_corrections) > 0
+    ingested = False  # this legacy runner does not search the corrections log
     correction_scores = score_corrections(
         [dict(r) for r in stored_corrections],
         corpus_size=corpus_size,

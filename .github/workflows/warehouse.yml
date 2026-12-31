@@ -13,8 +13,14 @@ on:
           - ingest-propublica
           - ingest-tribune
           - ingest-npr
+          - ingest-open-text
           - score-propublica-one
           - score-propublica-all
+          - score-tribune-all
+          - score-npr-all
+          - score-open-text
+          - refresh-open-text
+          - refresh-cohort
       slug:
         description: "Journalist slug for score-propublica-one (default justin-elliott)"
         required: false
@@ -23,7 +29,7 @@ on:
 jobs:
   warehouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +53,7 @@ jobs:
           fi
           JOB="${{ github.event.inputs.job }}"
           case "$JOB" in
-            score-*)
+            score-*|refresh-*)
               if [ -z "$XAI_API_KEY" ]; then
                 echo "Missing GitHub secret XAI_API_KEY"
                 exit 1
@@ -70,28 +76,22 @@ jobs:
         run: PYTHONPATH=. python3 scripts/warehouse_status.py
 
       - name: Ingest ProPublica (no model)
-        if: ${{ github.event.inputs.job == 'ingest-propublica' }}
+        if: ${{ github.event.inputs.job == 'ingest-propublica' || github.event.inputs.job == 'ingest-open-text' || github.event.inputs.job == 'refresh-open-text' || github.event.inputs.job == 'refresh-cohort' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          PYTHONPATH=. python3 scripts/ingest_open_text.py propublica
-          PYTHONPATH=. python3 scripts/warehouse_status.py
+        run: PYTHONPATH=. python3 scripts/ingest_open_text.py propublica
 
       - name: Ingest Texas Tribune (no model)
-        if: ${{ github.event.inputs.job == 'ingest-tribune' }}
+        if: ${{ github.event.inputs.job == 'ingest-tribune' || github.event.inputs.job == 'ingest-open-text' || github.event.inputs.job == 'refresh-open-text' || github.event.inputs.job == 'refresh-cohort' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          PYTHONPATH=. python3 scripts/ingest_open_text.py texastribune
-          PYTHONPATH=. python3 scripts/warehouse_status.py
+        run: PYTHONPATH=. python3 scripts/ingest_open_text.py texastribune
 
       - name: Ingest NPR (no model)
-        if: ${{ github.event.inputs.job == 'ingest-npr' }}
+        if: ${{ github.event.inputs.job == 'ingest-npr' || github.event.inputs.job == 'ingest-open-text' || github.event.inputs.job == 'refresh-open-text' || github.event.inputs.job == 'refresh-cohort' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          PYTHONPATH=. python3 scripts/ingest_open_text.py npr
-          PYTHONPATH=. python3 scripts/warehouse_status.py
+        run: PYTHONPATH=. python3 scripts/ingest_open_text.py npr
 
       - name: Score one ProPublica journalist
         if: ${{ github.event.inputs.job == 'score-propublica-one' }}
@@ -103,8 +103,7 @@ jobs:
         run: |
           SLUG="${{ github.event.inputs.slug }}"
           SLUG="${SLUG:-justin-elliott}"
-          PYTHONPATH=. python3 scripts/run_propublica_cohort.py "$SLUG"
-          PYTHONPATH=. python3 scripts/warehouse_status.py
+          PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet propublica "$SLUG"
 
       - name: Score all ProPublica journalists
         if: ${{ github.event.inputs.job == 'score-propublica-all' }}
@@ -113,6 +112,46 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           SCORER_MODEL: grok-4.6
           METHODOLOGY_VERSION: 1.1-partial
-        run: |
-          PYTHONPATH=. python3 scripts/run_propublica_cohort.py
-          PYTHONPATH=. python3 scripts/warehouse_status.py
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet propublica --skip-complete
+
+      - name: Score all Texas Tribune journalists
+        if: ${{ github.event.inputs.job == 'score-tribune-all' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          SCORER_MODEL: grok-4.6
+          METHODOLOGY_VERSION: 1.1-partial
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet texastribune --skip-complete
+
+      - name: Score all NPR journalists
+        if: ${{ github.event.inputs.job == 'score-npr-all' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          SCORER_MODEL: grok-4.6
+          METHODOLOGY_VERSION: 1.1-partial
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --outlet npr --skip-complete
+
+      - name: Score open-text outlets
+        if: ${{ github.event.inputs.job == 'score-open-text' || github.event.inputs.job == 'refresh-open-text' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          SCORER_MODEL: grok-4.6
+          METHODOLOGY_VERSION: 1.1-partial
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --skip-complete
+
+      - name: Score the stored full cohort
+        if: ${{ github.event.inputs.job == 'refresh-cohort' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          SCORER_MODEL: grok-4.6
+          METHODOLOGY_VERSION: 1.1-partial
+        run: PYTHONPATH=. python3 scripts/run_open_text_cohort.py --all-stored --skip-complete
+
+      - name: Warehouse status after run
+        if: ${{ github.event.inputs.job != 'status' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: PYTHONPATH=. python3 scripts/warehouse_status.py

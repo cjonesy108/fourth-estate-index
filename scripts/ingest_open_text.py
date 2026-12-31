@@ -32,7 +32,7 @@ from backend.ingestion.texastribune_ingestion import TexasTribuneIngester
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE_FROM = datetime(2023, 1, 1)
-DATE_TO = datetime(2026, 9, 13)
+DATE_TO = datetime.now()
 
 OUTLETS = {
     "propublica": {

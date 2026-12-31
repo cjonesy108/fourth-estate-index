@@ -161,16 +161,17 @@ async def save_corrections(conn, journalist_id: str, publication_id: str, correc
             if row:
                 article_db_id = str(row["id"])
         corrected_at = c.corrected_at.replace(tzinfo=None) if c.corrected_at and c.corrected_at.tzinfo else c.corrected_at
+        days = getattr(c, "days_to_correction", None)
         result = await conn.execute(
             """
             INSERT INTO corrections
                 (journalist_id, article_id, publication_id, correction_text,
-                 correction_type, corrected_at, correction_url)
-            VALUES ($1,$2,$3,$4,$5,$6,$7)
+                 correction_type, corrected_at, days_to_correction, correction_url)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
             ON CONFLICT (journalist_id, correction_text, corrected_at) DO NOTHING
             """,
             journalist_id, article_db_id, publication_id,
-            c.correction_text, c.correction_type, corrected_at, c.correction_url,
+            c.correction_text, c.correction_type, corrected_at, days, c.correction_url,
         )
         if result == "INSERT 0 1":
             inserted += 1

@@ -16,13 +16,21 @@ from typing import Optional
 import httpx
 
 from backend.ingestion.article_ingestion import IngestionResult, ParsedArticle
+from backend.ingestion.http_fetch import get_with_fallback
 
 logger = logging.getLogger(__name__)
 
 BASE = "https://www.texastribune.org/wp-json/wp/v2"
+AUTHOR_PAGE = "https://www.texastribune.org/author/{slug}/"
 MIN_WORD_COUNT = 100
 PAGE_SIZE = 50
 UA = "FourthEstateIndex/0.4 (+https://fourth-estate-index.vercel.app)"
+BROWSER_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/128.0.0.0 Safari/537.36"
+)
+AUTHOR_ID_RE = re.compile(r"wp/v2/users/(\d+)|author-(\d+)")
 
 
 def _strip_html(html: str) -> str:
@@ -52,13 +60,33 @@ class TexasTribuneIngester:
         await self.client.aclose()
 
     async def resolve_user_id(self, author_slug: str) -> Optional[int]:
-        resp = await self.client.get(f"{BASE}/users", params={"slug": author_slug})
-        resp.raise_for_status()
-        rows = resp.json()
-        if not rows:
-            logger.warning("No Texas Tribune user for slug %s", author_slug)
+        """Resolve a public author slug to a WordPress user id.
+
+        The users collection now returns 401. Author pages still publish the
+        numeric id in the body class and in the public users/{id} link.
+        """
+        try:
+            resp = await get_with_fallback(self.client, f"{BASE}/users", params={"slug": author_slug})
+            if resp.status_code == 200:
+                rows = resp.json()
+                if rows:
+                    return int(rows[0]["id"])
+        except Exception as e:
+            logger.warning("Texas Tribune users API lookup failed for %s: %s", author_slug, e)
+
+        page = await get_with_fallback(
+            self.client,
+            AUTHOR_PAGE.format(slug=author_slug),
+            headers={"Accept": "text/html", "User-Agent": BROWSER_UA},
+        )
+        if page.status_code != 200:
+            logger.warning("No Texas Tribune author page for slug %s (%s)", author_slug, page.status_code)
             return None
-        return int(rows[0]["id"])
+        match = AUTHOR_ID_RE.search(page.text)
+        if not match:
+            logger.warning("No Texas Tribune user id on author page %s", author_slug)
+            return None
+        return int(match.group(1) or match.group(2))
 
     async def ingest(
         self,
@@ -87,7 +115,8 @@ class TexasTribuneIngester:
 
         while True:
             try:
-                resp = await self.client.get(
+                resp = await get_with_fallback(
+                    self.client,
                     f"{BASE}/posts",
                     params={
                         "author": uid,
