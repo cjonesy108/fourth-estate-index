@@ -233,6 +233,7 @@ const DIRECTORY_TO_OWNERSHIP: Record<string, string> = {
   propublica: "propublica",
   "texas-tribune": "texas-tribune",
   "the-markup": "the-markup",
+  "new-york-times": "new-york-times",
 };
 
 export function getGraph(): OwnershipGraph {
@@ -307,6 +308,26 @@ export function contributionsFor(slug: string): ContributionRecord[] {
   for (const { person } of officersOf(slug)) slugs.add(person.slug);
   for (const { org } of orgsOf(slug)) slugs.add(org.slug);
   return contributions.records.filter((r) => slugs.has(r.entity));
+}
+
+export function contributionsForOutlet(directoryOutletSlug: string): ContributionRecord[] {
+  const slug = ownershipSlugForDirectory(directoryOutletSlug);
+  if (!slug) return [];
+  const seen = new Set<string>();
+  const out: ContributionRecord[] = [];
+  const add = (entitySlug: string) => {
+    for (const row of contributionsFor(entitySlug)) {
+      const key = `${row.entity}|${row.layer}|${row.cycle}|${row.amount_label}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(row);
+    }
+  };
+  add(slug);
+  const parent = publicParent(slug);
+  if (parent) add(parent.slug);
+  for (const step of controlChain(slug)) add(step.entity.slug);
+  return out;
 }
 
 export function allContributions(): ContributionRecord[] {

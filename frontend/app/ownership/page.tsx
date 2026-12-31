@@ -41,7 +41,12 @@ export default function OwnershipIndex() {
     <main className="max-w-4xl mx-auto px-6 py-16">
       <header className="mb-14">
         <p className="text-sm text-gray-400 mb-3">Fourth Estate Index</p>
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Who owns the media</h1>
+        <h1
+          className="mb-4"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "2.4rem", color: "var(--navy-800)" }}
+        >
+          Who owns the media
+        </h1>
         <p className="text-lg text-gray-600 leading-relaxed mb-4">
           Where there is a controller, we name them and the voting share.
           The public float still shows under <strong>Concentration</strong> — Murdoch votes Fox; Vanguard can still own the Class A.

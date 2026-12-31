@@ -11,6 +11,8 @@ import {
   mergeJournalistList,
 } from "@/lib/directory";
 import { OwnershipChip } from "@/app/ownership/chip";
+import { OwnershipSection } from "@/app/ownership/section";
+import { gradeColor, letterGrade } from "@/lib/score";
 
 export function generateStaticParams() {
   return listDirectoryOutlets().map((o) => ({ slug: o.slug }));
@@ -32,7 +34,7 @@ export async function generateMetadata({
     if (seeded) {
       return {
         title: `${seeded.name} — Fourth Estate Index`,
-        description: `Journalist directory for ${seeded.name}.`,
+        description: `Journalist directory and ownership for ${seeded.name}.`,
       };
     }
     return { title: "Outlet — Fourth Estate Index" };
@@ -50,19 +52,19 @@ function ScoreBadge({
 }) {
   if (score === null) return null;
   const pct = Math.round(score * 100);
-  const color =
-    score >= 0.8
-      ? "text-emerald-600"
-      : score >= 0.7
-      ? "text-amber-500"
-      : "text-red-500";
+  const color = gradeColor(letterGrade(score));
 
   return (
     <div className="text-center">
-      <div className={`font-black tabular-nums ${large ? "text-4xl" : "text-2xl"} ${color}`}>
+      <div
+        className={`tabular-nums ${large ? "text-4xl" : "text-2xl"}`}
+        style={{ fontFamily: "var(--font-serif)", fontWeight: 700, color }}
+      >
         {pct}
       </div>
-      <div className="text-xs text-gray-400 uppercase tracking-wide mt-1">{label}</div>
+      <div className="text-xs uppercase tracking-wide mt-1" style={{ color: "var(--text-muted)" }}>
+        {label}
+      </div>
     </div>
   );
 }
@@ -85,36 +87,43 @@ export default async function OutletPage({
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-16">
-      <nav className="mb-8 text-sm text-gray-400">
-        <Link href="/" className="hover:text-gray-600 transition-colors">
+      <nav className="mb-8 text-sm" style={{ color: "var(--text-muted)" }}>
+        <Link href="/" className="hover:underline">
           Fourth Estate Index
         </Link>
         <span className="mx-2">›</span>
-        <span className="text-gray-600">{outlet.name}</span>
+        <span style={{ color: "var(--text-heading)" }}>{outlet.name}</span>
       </nav>
 
-      <header className="mb-12">
-        <h1 className="text-3xl font-bold tracking-tight mb-1">{outlet.name}</h1>
-        <p className="text-gray-400 text-sm mb-3">
+      <header className="mb-10">
+        <h1
+          className="mb-1"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "2.4rem", color: "var(--navy-800)" }}
+        >
+          {outlet.name}
+        </h1>
+        <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>
           {outlet.journalist_count} journalist{outlet.journalist_count !== 1 ? "s" : ""} in directory
         </p>
         <div className="mb-3">
           <OwnershipChip directoryOutletSlug={params.slug} />
         </div>
-        <p className="text-sm text-gray-500 leading-relaxed max-w-2xl">
+        <p className="text-sm leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
           {seeded.text_policy}
         </p>
       </header>
 
+      <OwnershipSection directoryOutletSlug={params.slug} />
+
       {outlet.avg_composite !== null && (
         <section className="mb-12">
-          <div className="border border-gray-100 rounded-xl p-6">
-            <h2 className="text-xs font-medium uppercase tracking-wide text-gray-400 mb-6">
+          <div className="p-6" style={{ background: "var(--surface-card)", border: "1px solid var(--border-default)" }}>
+            <h2 className="text-xs font-medium uppercase tracking-wide mb-6" style={{ color: "var(--text-muted)" }}>
               Outlet averages
             </h2>
             <div className="flex gap-8 flex-wrap">
               <ScoreBadge label="Composite" score={outlet.avg_composite} large />
-              <div className="w-px bg-gray-100 self-stretch hidden sm:block" />
+              <div className="w-px self-stretch hidden sm:block" style={{ background: "var(--border-hairline)" }} />
               <ScoreBadge label="Seek Truth" score={outlet.avg_pillar_1} />
               <ScoreBadge label="Minimize Harm" score={outlet.avg_pillar_2} />
               <ScoreBadge label="Act Independently" score={outlet.avg_pillar_3} />
@@ -125,11 +134,16 @@ export default async function OutletPage({
       )}
 
       <section className="mb-12">
-        <h2 className="text-xl font-semibold mb-6">Journalists</h2>
+        <h2
+          className="mb-6"
+          style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: "1.4rem", color: "var(--navy-800)" }}
+        >
+          Journalists
+        </h2>
         {outlet.journalists.length === 0 ? (
-          <p className="text-gray-400 text-sm">
+          <p className="text-sm" style={{ color: "var(--text-muted)" }}>
             {seeded.queued
-              ? "Queued as a next full-text outlet. No journalists seeded yet."
+              ? "Queued as a next full-text outlet. No journalists seeded yet. Ownership is published above from the existing graph."
               : "No journalists in the directory for this outlet yet."}
           </p>
         ) : (
@@ -137,7 +151,7 @@ export default async function OutletPage({
         )}
       </section>
 
-      <footer className="pt-8 border-t border-gray-100 text-sm text-gray-400">
+      <footer className="pt-8 text-sm" style={{ borderTop: "1px solid var(--border-hairline)", color: "var(--text-faint)" }}>
         <p>
           Scoring methodology grounded in the{" "}
           <a

@@ -156,7 +156,12 @@ export default async function JournalistPage({
         ) : (
           <p className="text-sm text-gray-400 mb-2">{outletLabel}</p>
         )}
-        <h1 className="text-4xl font-bold mb-1">{profile.full_name}</h1>
+        <h1
+          className="mb-1"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "2.4rem", color: "var(--navy-800)" }}
+        >
+          {profile.full_name}
+        </h1>
         {(profile.beat || seeded?.beat) && (
           <p className="text-gray-500 mb-3">{profile.beat || seeded?.beat}</p>
         )}

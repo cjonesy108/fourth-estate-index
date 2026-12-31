@@ -17,7 +17,10 @@ export default function ExtensionPage() {
       <p className="text-sm uppercase tracking-widest text-gray-400 mb-3">
         Browser extension
       </p>
-      <h1 className="text-4xl font-bold tracking-tight mb-4">
+      <h1
+        className="mb-4"
+        style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "2.4rem", color: "var(--navy-800)" }}
+      >
         Scores on the article you are reading
       </h1>
       <p className="text-lg text-gray-600 leading-relaxed mb-6">
