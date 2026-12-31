@@ -84,12 +84,13 @@ class FECIngester:
         self,
         full_name: str,
         known_variations: Optional[list[str]] = None,
+        employer_terms: Optional[list[str]] = None,
     ) -> FECIngestionResult:
         """Search FEC records for a journalist."""
         return await self._run_search(
             canonical_name=full_name,
             search_names=[full_name] + (known_variations or []),
-            employer_terms=GUARDIAN_EMPLOYER_TERMS,
+            employer_terms=employer_terms or GUARDIAN_EMPLOYER_TERMS,
             occupation_terms=JOURNALIST_OCCUPATION_TERMS,
             require_employer=False,
             entity_slug=None,
