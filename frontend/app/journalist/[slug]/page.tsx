@@ -56,7 +56,7 @@ function WorkLedger({ citations }: { citations: Citation[] }) {
     return (
       <p className="text-sm text-gray-400">
         No validated citations on file yet. A flag only appears here when the quoted
-        sentence exists in the stored article body.
+        text is matched against the source text.
       </p>
     );
   }
@@ -288,7 +288,7 @@ export default async function JournalistPage({
       <section className="mb-12">
         <h2 className="text-xl font-semibold mb-2">Show the work</h2>
         <p className="text-sm text-gray-500 mb-4">
-          Each line is a verbatim sentence from the stored corpus that moved a dimension.
+          Each line is a quote matched against the source text that moved a dimension.
           No quote, no flag.
         </p>
         <WorkLedger citations={citations} />
@@ -330,8 +330,8 @@ export default async function JournalistPage({
           </table>
         ) : (
           <p className="text-sm text-gray-400">
-            No contributions found in FEC records as of{" "}
-            {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}.
+            No FEC records are stored for this journalist. This page does not
+            show a dated FEC lookup.
           </p>
         )}
       </section>

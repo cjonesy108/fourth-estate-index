@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { JournalistSummary } from "@/lib/types";
-import { getDirectoryJournalist } from "@/lib/directory";
+import { getDirectoryJournalist, listDirectoryOutlets } from "@/lib/directory";
 import { gradeColor, letterGrade, scoreToPct } from "@/lib/score";
 
 type SortKey = "composite_score" | "pillar_1_score" | "pillar_2_score" | "pillar_3_score" | "pillar_4_score";
@@ -51,6 +51,10 @@ export default function JournalistTable({
     const set = new Set(journalists.map(j => j.primary_outlet).filter(Boolean) as string[]);
     return Array.from(set).sort();
   }, [journalists]);
+
+  const outletSlugByName = useMemo(() => {
+    return new Map(listDirectoryOutlets().map((o) => [o.name, o.slug]));
+  }, []);
 
   const [query, setQuery] = useState("");
   const [outlet, setOutlet] = useState<string | null>(null);
@@ -117,7 +121,9 @@ export default function JournalistTable({
             All outlets
           </button>
           {outlets.map(o => {
-            const slug = o.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const slug =
+              outletSlugByName.get(o) ??
+              o.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
             const on = outlet === o;
             return (
               <div key={o} className="flex items-center gap-1">
@@ -134,9 +140,10 @@ export default function JournalistTable({
                 </button>
                 <Link
                   href={`/outlet/${slug}`}
-                  className="text-xs"
-                  style={{ color: "var(--text-faint)" }}
+                  className="text-sm font-semibold px-1"
+                  style={{ color: "var(--navy-800)" }}
                   title={`View ${o} outlet page`}
+                  aria-label={`View ${o} outlet page`}
                 >
                   →
                 </Link>

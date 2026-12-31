@@ -129,6 +129,7 @@ export function mergeJournalistList(apiRows: JournalistSummary[] | null): Journa
       full_name: api.full_name || j.full_name,
       primary_outlet: api.primary_outlet || outletName(j.primary_outlet),
       beat: api.beat ?? j.beat,
+      data_status: api.composite_score !== null ? "scored" : api.data_status,
     };
   });
 

@@ -13,7 +13,7 @@ The company case is a data moat in scored corpora and ownership graphs, distribu
 
 ## Current state
 
-- Journalist directory: 62 listed people. Live API currently publishes 23 composite scores. Pending is not a zero.
+- Journalist directory: 62 listed people. Live API currently publishes 23 composite scores, including Marina Hyde. Pending is not a zero.
 - Directory outlets include The Guardian, New York Post, Washington Examiner, ProPublica, The Texas Tribune, The Markup, NPR, and The New York Times (ownership page live; journalist scoring not started).
 - Ownership graph covers 47 outlets. Voting control is stored separately from 13F economic stakes.
 - Browser extension works unpacked. Chrome Web Store listing is not live.

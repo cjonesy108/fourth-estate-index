@@ -50,9 +50,9 @@ export default async function MethodologyPage() {
           Show the work
         </h2>
         <p className="leading-relaxed mb-4">
-          Each published flag must quote a sentence that exists in the stored
+          Each published flag must quote text that is matched against the stored
           article body and link that story. The model can propose a flag. The
-          citation check drops it if the quote is not in the corpus. No quote,
+          citation check drops it if the quote is not found in the corpus. No quote,
           no movement.
         </p>
       </section>
