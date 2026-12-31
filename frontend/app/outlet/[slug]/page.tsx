@@ -12,6 +12,7 @@ import {
 } from "@/lib/directory";
 import { OwnershipChip } from "@/app/ownership/chip";
 import { OwnershipSection } from "@/app/ownership/section";
+import { EditorialLeadershipSection } from "./editorial-section";
 import { gradeColor, letterGrade } from "@/lib/score";
 
 export function generateStaticParams() {
@@ -114,6 +115,8 @@ export default async function OutletPage({
       </header>
 
       <OwnershipSection directoryOutletSlug={params.slug} />
+
+      <EditorialLeadershipSection directoryOutletSlug={params.slug} />
 
       {outlet.avg_composite !== null && (
         <section className="mb-12">

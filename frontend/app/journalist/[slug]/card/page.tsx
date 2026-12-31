@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { JournalistProfile } from "@/lib/types";
 import { api } from "@/lib/api";
+import { directoryProfile } from "@/lib/directory";
+import { editorialProfile } from "@/lib/editorial";
 
 function scoreColor(score: number | null) {
   if (score === null) return { text: "text-gray-400", bar: "bg-gray-300" };
@@ -25,7 +27,9 @@ export default function CardPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    api.journalists.get(slug).then(setProfile).catch(() => {});
+    api.journalists.get(slug).then(setProfile).catch(() => {
+      setProfile(directoryProfile(slug) ?? editorialProfile(slug));
+    });
   }, [slug]);
 
   const handleCopy = () => {
